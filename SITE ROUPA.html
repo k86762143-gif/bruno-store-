@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BRUNO STORE</title>
+  <style>
+    :root {
+      --accent: #2563eb;
+      --muted: #666;
+      --card: #ffffff;
+      --bg: rgba(255, 255, 255, 0.9);
+    }
+    * { box-sizing: border-box }
+    body {
+      font-family: Inter, system-ui, Arial, Helvetica, sans-serif;
+      background: var(--bg) url('logo .jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      color: #111;
+    }
+    header {
+      background: rgba(255,255,255,0.9);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06)
+    }
+    header h1 { font-size: 18px; margin: 0 }
+    .container {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .tab.active {
+      outline: 3px solid rgba(37,99,235,0.12);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .card h3 {
+      margin: 10px 0 6px;
+      font-size: 16px;
+    }
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .sizes {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .sizes button {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      cursor: pointer;
+    }
+    .sizes button.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .add-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: auto;
+    }
+    .add-row input[type=number] {
+      width: 64px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+    aside.cart {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 360px;
+      max-width: 95%;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.2);
+      overflow: hidden;
+    }
+    .cart header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid #eee;
+    }
+    .cart .items {
+      max-height: 280px;
+      overflow: auto;
+      padding: 12px;
+    }
+    .cart .item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #eee;
+    }
+    .cart .item img {
+      width: 56px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .totals {
+      padding: 12px;
+      border-top: 1px solid #eee;
+    }
+    .payment {
+      padding: 12px;
+      border-top: 1px solid #eee;
+      background: #fafafa;
+    }
+    label { font-size: 14px }
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .copy {
+      background: #111;
+      color: #fff;
+      padding: 8px;
+      border-radius: 6px;
+      border: 0;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 0;
+    }
+    @media (max-width:700px){
+      aside.cart {
+        width: 95%;
+        right: 8px;
+        left: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BRUNO WEAR @bn_cortes01  </h1>
+    <div class="small">Categorias: Blusas · Shorts · Chinelo · Tênis · Cueca </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" id="tabs"></div>
+    <section id="productsArea" class="grid"></section>
+    <footer>
+    </footer>
+  </main>
+
+  <aside class="cart" id="cart">
+    <header>
+      <strong>Seu Carrinho</strong>
+      <button id="clearCart" class="small">Limpar</button>
+    </header>
+    <div class="items" id="cartItems">
+      <div class="small">Carrinho vazio</div>
+    </div>
+    <div class="totals">
+      <div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+    </div>
+    <div class="payment">
+      <div style="margin-bottom:8px"><strong>Forma de pagamento</strong></div>
+      <div style="display:flex;gap:8px;flex-direction:column">
+        <label><input type="radio" name="pay" value="pix" checked> Pix</label>
+        <label><input type="radio" name="pay" value="credito"> Cartao de Credito</label>
+        <label><input type="radio" name="pay" value="debito"> Cartao de Debito</label>
+      </div>
+      <div id="paymentDetails" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button id="checkout" class="btn" style="flex:1">Finalizar Compra</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const products = {
+      blusa: [
+        {id:'b1',name:'BLUSA NIKE ',price:45.0,img:'blusa nike.jpg'},
+        {id:'b2',name:'CASACO NIKE ',price:150.0,img:'casaco nike.jpg'},
+      ],
+      short: [
+        {id:'s1',name:'SHORT NIKE ',price:35.0,img:'short nike.jpg'},
+        {id:'s2',name:'CALÇA NIKE (ESGOTADO) ',price:70.0,img:'calça nike .jpg'},
+      ],
+       chinelo: [
+              {id:'c1',name:'CHINELO SLIDE NIKE (ESGOTADO) ',price:90.0,img:'chinelo slide nike.jpg'},
+        {id:'c2',name:'CHINELO ASUNA NIKE (ESGOTADO) ',price:100.0,img:'asuna nike .jpg'},
+      ],
+      tenis: [
+        {id:'t1',name:'TENIS NIKE ',price:90.0,img:'tenis nike 2 .jpg'},
+        {id:'t2',name:'TENIS CORRIDA NIKE ',price:149.9,img:'tenis nike .jpg'},
+      ],
+      cueca: [
+        {id:'cu1',name:'CUECA NIKE BOXER',price:30.0,img:'cueca nike .jpg'},
+        {id:'cu2',name:'CUECA SHORT  NIKE ',price:35.0,img:'cueca short nike .jpg'},
+      ]
+    };
+
+    const sizeOptions = {
+      blusa: ['P','M','G','GG'],
+      short: ['P','M','G','GG'],
+      chinelo: ['40','41','42','43','44','45'],
+      tenis: ['40','41','42','43','44','45'],
+      cueca: ['P','M','G','GG']
+    };
+
+    let cart = [];
+
+    const tabsEl = document.getElementById('tabs');
+    const productsArea = document.getElementById('productsArea');
+
+    const categories = Object.keys(products);
+    categories.forEach((cat, i) => {
+      const b = document.createElement('button');
+      b.className = 'tab' + (i === 0 ? ' active' : '');
+      b.textContent = cat[0].toUpperCase() + cat.slice(1);
+      b.dataset.cat = cat;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderProducts(cat);
+      });
+      tabsEl.appendChild(b);
+    });
+
+    function renderProducts(cat) {
+      productsArea.innerHTML = '';
+      products[cat].forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div class="price">R$ ${p.price.toFixed(2).replace('.', ',')}</div>
+        `;
+
+        const sizesDiv = document.createElement('div');
+        sizesDiv.className = 'sizes';
+        sizeOptions[cat].forEach(sz => {
+          const btn = document.createElement('button');
+          btn.textContent = sz;
+          btn.dataset.size = sz;
+          btn.addEventListener('click', () => {
+            sizesDiv.querySelectorAll('button').forEach(x => x.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+          sizesDiv.appendChild(btn);
+        });
+        card.appendChild(sizesDiv);
+
+        const addRow = document.createElement('div');
+        addRow.className = 'add-row';
+        addRow.innerHTML = `
+          <input type="number" min="1" value="1" class="qty">
+          <button class="btn add">Adicionar</button>
+        `;
+        addRow.querySelector('.add').addEventListener('click', () => {
+          const qty = parseInt(addRow.querySelector('.qty').value) || 1;
+          const selectedSizeBtn = sizesDiv.querySelector('button.selected');
+          if (!selectedSizeBtn) {
+            alert('Selecione um tamanho antes de adicionar.');
+            return;
+          }
+          const size = selectedSizeBtn.dataset.size;
+          addToCart({ id: p.id, name: p.name, price: p.price, qty, size, img: p.img });
+        });
+
+        card.appendChild(addRow);
+        productsArea.appendChild(card);
+      });
+    }
+
+    function addToCart(item) {
+      const exists = cart.find(c => c.id === item.id && c.size === item.size);
+      if (exists) {
+        exists.qty += item.qty;
+      } else {
+        cart.push(item);
+      }
+      renderCart();
+    }
+
+    const cartItemsEl = document.getElementById('cartItems');
+    const subtotalEl = document.getElementById('subtotal');
+
+    function formatBRL(v) {
+      return 'R$ ' + v.toFixed(2).replace('.', ',');
+    }
+
+    function renderCart() {
+      cartItemsEl.innerHTML = '';
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<div class="small">CARRINHO VAZIO </div>';
+        subtotalEl.textContent = 'R$ 0,00';
+        return;
+      }
+      cart.forEach((it, idx) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <img src="${it.img}" alt="${it.name}">
+          <div style="flex:1">
+            <div><strong>${it.name}</strong></div>
+            <div class="small">Tamanho: ${it.size} · ${it.qty}x</div>
+            <div class="small">${formatBRL(it.price)}</div>
+          </div>
+          <div style="text-align:right">
+            <button class="small" data-idx="${idx}" style="margin-bottom:6px">Remover</button>
+            <div><strong>${formatBRL(it.price * it.qty)}</strong></div>
+          </div>
+        `;
+        div.querySelector('button').addEventListener('click', (e) => {
+          removeFromCart(parseInt(e.target.dataset.idx));
+        });
+        cartItemsEl.appendChild(div);
+      });
+      subtotalEl.textContent = formatBRL(cart.reduce((s, i) => s + i.price * i.qty, 0));
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    document.getElementById('clearCart').addEventListener('click', () => {
+      if (confirm('Limpar o carrinho?')) {
+        cart = [];
+        renderCart();
+      }
+    });
+
+    const paymentDetails = document.getElementById('paymentDetails');
+    function updatePaymentUI() {
+      const pay = document.querySelector('input[name=pay]:checked').value;
+      if (pay === 'pix') {
+        paymentDetails.innerHTML = `
+          <div class="small">Chave PIX: <strong id="pixKey">21980603232</strong></div>
+          <div style="margin-top:8px"><button class="copy" id="copyPix">Copiar chave PIX</button></div>
+        `;
+        document.getElementById('copyPix').addEventListener('click', () => {
+          navigator.clipboard?.writeText(document.getElementById('pixKey').textContent);
+          alert('Chave PIX copiada!');
+        });
+      } else {
+        paymentDetails.innerHTML = `
+          <div class="small">Preencha os dados do cartão (exemplo - não envie dados reais aqui):</div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+            <input placeholder="Número do cartão" id="cardNumber">
+            <input placeholder="Nome no cartão" id="cardName">
+            <div style="display:flex;gap:6px"><input placeholder="MM/AA" id="cardExp"><input placeholder="CVV" id="cardCvv"></div>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll('input[name=pay]').forEach(x => x.addEventListener('change', updatePaymentUI));
+    updatePaymentUI();
+
+    document.getElementById('checkout').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Seu carrinho está vazio. Adicione itens antes de finalizar.');
+        return;
+      }
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const pay = document.querySelector('input[name=pay]:checked').value;
+
+      if (pay === 'pix') {
+        const chave = document.getElementById('pixKey').textContent;
+        alert(`Total: ${formatBRL(total)}\nEscolheu PIX. Use a chave ${chave} para pagamento.`);
+      } else {
+        const num = document.getElementById('cardNumber')?.value || '';
+        if (num.trim().length < 12) {
+          alert('Preencha os dados do cartão (exemplo).');
+          return;
+        }
+        alert(`Total: ${formatBRL(total)}\nPagamento por cartão processado (simulação). Obrigado!`);
+      }
+
+      cart = [];
+      renderCart();
+    });
+
+    renderProducts(categories[0]);
+    renderCart();
+  </script>
+</body>
+</html>
+
